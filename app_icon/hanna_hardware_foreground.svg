@@ -1,0 +1,32 @@
+<svg width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Hanna Hardware POS adaptive foreground" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="bg" cx="0.5" cy="0.38" r="0.75">
+      <stop offset="0" stop-color="#7C8A97"/>
+      <stop offset="0.6" stop-color="#3F4B56"/>
+      <stop offset="1" stop-color="#151B21"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FBE7A6"/><stop offset="0.45" stop-color="#E1B45A"/>
+      <stop offset="0.75" stop-color="#B98632"/><stop offset="1" stop-color="#F3D58C"/>
+    </linearGradient>
+    <linearGradient id="goldV" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FCEBB3"/><stop offset="0.5" stop-color="#DDAE52"/><stop offset="1" stop-color="#A9772A"/>
+    </linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#C3CDD6"/>
+    </linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#E9C58A"/><stop offset="1" stop-color="#B07A3C"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(256 256) scale(0.74) translate(-256 -256)">
+  <!-- patli gold ring -->
+  <circle cx="256" cy="256" r="222" fill="none" stroke="url(#gold)" stroke-width="5"/>
+  <!-- gold H sutoon -->
+  <g transform="translate(0 6)" opacity="0.38"><rect x="136" y="124" width="60" height="264" rx="30" fill="#000"/><rect x="316" y="124" width="60" height="264" rx="30" fill="#000"/></g>
+  <rect x="136" y="124" width="60" height="264" rx="30" fill="url(#goldV)"/><rect x="316" y="124" width="60" height="264" rx="30" fill="url(#goldV)"/>
+  <!-- beech mein hathora (lohe ka sar, lakri ka dasta) -->
+  <g transform="translate(0 6)" opacity="0.38"><rect x="246" y="222" width="26" height="118" rx="11" fill="#000"/><path d="M208 194 Q208 186 216 186 L240 186 L240 192 L272 192 Q294 190 306 208 Q290 208 280 226 L240 226 L240 232 L216 232 Q208 232 208 224 Z" fill="#000"/></g>
+  <rect x="246" y="222" width="26" height="118" rx="11" fill="url(#wood)"/><path d="M208 194 Q208 186 216 186 L240 186 L240 192 L272 192 Q294 190 306 208 Q290 208 280 226 L240 226 L240 232 L216 232 Q208 232 208 224 Z" fill="url(#steel)"/>
+  </g>
+</svg>
