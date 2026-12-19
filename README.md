@@ -2,7 +2,7 @@
 
 Hardware, sanitary, bijli, paint, cement / sariya ki dukaan ka POS: Android + Windows. Hanna Software Series ki **alag app**:
 Android `com.hannasolutions.hardware`, Windows data `%APPDATA%\Hanna Solutions\Hanna Hardware POS`,
-installer `HannaHardwarePOS-Setup-<version>.exe` (apna AppId). Series ki baqi apps ke saath ek hi phone / PC par chal sakti hai.
+installer `HannaHardwarePOS-Setup.exe` (apna AppId). Series ki baqi apps ke saath ek hi phone / PC par chal sakti hai.
 Base: Hanna Cloth POS.
 
 ## Hardware modules
@@ -47,7 +47,7 @@ Cloth / Mobile / Footwear wali key yahan nahi chalti. Private key `hanna_hardwar
 - `pubspec.lock` repo mein hai; CI lock check karta hai.
 
 ## Windows (PC)
-- Artifact: `HannaHardwarePOS-Setup-<version>.exe` (installer) aur `Hanna-Hardware-POS-windows.zip` (portable).
+- Artifact: `HannaHardwarePOS-Setup.exe` (installer) aur `Hanna-Hardware-POS-windows.zip` (portable).
 - VC++ runtime bundle, Windows 10/11 64-bit, admin ki zaroorat nahi, ek waqt mein ek hi app (DB mehfooz).
 - Data `%APPDATA%\Hanna Solutions\Hanna Hardware POS` — uninstall / update par nahi mitta; naam **kabhi na badlein**.
 - PC par: sidebar menu, text size (Ctrl + / −), shortcuts (F1). Bluetooth printer / notifications / background sync nahi.
