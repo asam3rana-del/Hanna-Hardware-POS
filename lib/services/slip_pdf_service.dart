@@ -12,12 +12,16 @@ import 'package:share_plus/share_plus.dart';
 
 import '../db/user_repository.dart';
 import '../utils/pdf_urdu.dart';
+import 'payment_info.dart';
 import '../utils/slip_pdf_data.dart';
 
 /// [SlipPdfData] ko PDF bana kar share karta hai. Data/raqam sab `utils/slip_pdf_data.dart` mein pehle se
 /// likhe hote hain — yahan sirf layout aur file hai. Urdu text `UrduPdf` (Noto Nastaliq tasveer) se chhapta hai.
 class SlipPdfService {
   SlipPdfService._();
+
+  /// Dukaan ki APNI payment maloomat (Settings > Payment details). Khali ho to PDF par kuch nahi chhapta.
+  static String _payInfo = '';
 
   static const _teal = PdfColor.fromInt(0xFF3F4B56); // Hanna Hardware steel (accent patti / headings)
   static const _navy = PdfColor.fromInt(0xFF143326); // gehra hara (text / patli lakeer)
@@ -141,12 +145,12 @@ class SlipPdfService {
         if (d.meta.isNotEmpty) pw.Padding(padding: const pw.EdgeInsets.only(top: 8), child: pw.Column(children: [for (final k in d.meta) _kv(k)])),
         for (final b in d.blocks) ..._block(b),
         pw.SizedBox(height: 14),
-        if (!_noPayInfo.contains(d.title))
+        if (_payInfo.isNotEmpty && !_noPayInfo.contains(d.title))
           pw.Container(
           margin: const pw.EdgeInsets.only(bottom: 8),
           padding: const pw.EdgeInsets.symmetric(vertical: 5),
           decoration: const pw.BoxDecoration(border: pw.Border.symmetric(horizontal: pw.BorderSide(color: _teal, width: 0.8))),
-          child: pw.Center(child: _text(slipPayInfo, size: 12, bold: true, argb: 0xFF3F4B56)),
+          child: pw.Center(child: _text(_payInfo, size: 12, bold: true, argb: 0xFF3F4B56)),
         ),
         if (d.footer.isNotEmpty) pw.Center(child: _text(d.footer, size: 11, bold: true, argb: 0xFF8C7A70)),
       ];
@@ -156,6 +160,7 @@ class SlipPdfService {
 
   /// Kai slips ek PDF mein (har slip nayi page se shuru).
   static Future<Uint8List> buildMany(List<SlipPdfData> ds) async {
+    _payInfo = await PaymentInfo.load();
     try {
       return await _build(ds);
     } catch (_) {
